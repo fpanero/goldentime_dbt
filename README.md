@@ -127,4 +127,4 @@ Necesita una conexión a Snowflake con las tablas de Bronze cargadas.
 
 ---
 
-<p align="center"><sub><b>Franco Panero</b> · Data Engineer Trainee en Cívica · <a href="https://fpanero.github.io">Portfolio</a> · <a href="https://www.linkedin.com/in/franco-panero">LinkedIn</a> · <a href="https://github.com/fpanero">GitHub</a></sub></p>
+<p align="center"><sub><b>Franco Panero</b> · Data Engineer · Data Scientist · <a href="https://fpanero.github.io">Portfolio</a> · <a href="https://www.linkedin.com/in/franco-panero">LinkedIn</a> · <a href="https://github.com/fpanero">GitHub</a></sub></p>
