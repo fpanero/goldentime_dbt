@@ -64,6 +64,17 @@ flowchart LR
 | 29 modelos | 3 seeds | 6 macros | 180 tests | 1 incremental en cadena |
 |:---:|:---:|:---:|:---:|:---:|
 
+## Detalles técnicos
+
+| Pieza | Qué hace |
+|---|---|
+| **Macros de limpieza** | `texto_a_fecha`, `texto_a_importe`, `texto_a_booleano` y `normalizar_referencia` convierten el texto sucio del ERP en tipos fiables |
+| **Seeds** | Diccionario de valores, corrección de nombres de modelo y monedas |
+| **Incremental en cadena** | `slv_erp__venta` → `fct_ventas`: cada ejecución solo procesa las ventas nuevas |
+| **Gobierno del dato** | Masking policies de Snowflake sobre los datos personales de contacto, reaplicadas con un hook tras cada build |
+| **Tests de negocio** | El margen cuadra, ninguna venta es anterior a su compra y todas las ventas llegan a Gold |
+| **Tipos de cambio** | Los importes en otras monedas se convierten a euros con el tipo diario del BCE |
+
 ## Las respuestas
 
 ![Respuestas](documentacion/img/pres_respuestas.jpg)
@@ -81,10 +92,39 @@ flowchart LR
 | ![Resumen](documentacion/img/dashboard_resumen.jpg) | ![Margen real](documentacion/img/dashboard_margen.jpg) |
 | ![Rotación](documentacion/img/dashboard_rotacion.jpg) | ![¿Pagamos de más?](documentacion/img/dashboard_mercado.jpg) |
 
+## Estructura
+
+```
+models/
+├── bronze/        sources: ERP, Chrono24 y BCE
+├── staging/       stg_*  · 7 vistas
+├── silver/        slv_*  · 12 tablas por entidad
+└── gold/
+    ├── intermediate/   int_*  · taller, rebajas, mercado y tipo de cambio
+    └── core/           fct_compras, fct_ventas y 4 dimensiones
+macros/            limpieza, esquemas por entorno y masking
+seeds/             diccionarios y correcciones
+tests/singular/    reglas de negocio
+analyses/          las consultas que responden a cada pregunta
+documentacion/     presentación, capturas del dashboard y modelo dimensional
+```
+
+## Cómo ejecutarlo
+
+```bash
+export DBT_SILVER_DB=...   # database de Silver
+export DBT_GOLD_DB=...     # database de Gold
+dbt deps
+dbt seed
+dbt build
+```
+
+Necesita una conexión a Snowflake con las tablas de Bronze cargadas.
+
 ## La presentación
 
 [GoldenTime_Presentacion.html](documentacion/presentacion/GoldenTime_Presentacion.html): descárgala y ábrela en el navegador. Funciona sin internet.
 
 ---
 
-**Fran** · Data Engineer · Cívica Software
+<p align="center"><sub><b>Franco Panero</b> · Data Engineer Trainee en Cívica · <a href="https://fpanero.github.io">Portfolio</a> · <a href="https://www.linkedin.com/in/franco-panero">LinkedIn</a> · <a href="https://github.com/fpanero">GitHub</a></sub></p>
